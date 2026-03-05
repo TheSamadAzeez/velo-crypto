@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* TradingView dark palette */
+    --background: 228 15% 9%;       /* #131722 */
+    --foreground: 220 14% 90%;      /* #d1d4dc */
+    --card: 228 14% 13%;            /* #1e2130 */
+    --card-foreground: 220 14% 90%;
+    --primary: 220 14% 90%;
+    --primary-foreground: 228 15% 9%;
+    --secondary: 228 13% 17%;       /* #252b3b */
+    --secondary-foreground: 220 14% 75%;
+    --muted: 228 13% 17%;
+    --muted-foreground: 220 9% 46%; /* #6b7280-ish */
+    --accent: 228 13% 20%;
+    --accent-foreground: 220 14% 90%;
+    --border: 228 12% 18%;          /* subtle dividers */
+    --input: 228 13% 17%;
+    --ring: 174 60% 41%;            /* teal focus ring */
+    --radius: 0.375rem;             /* TV uses tighter radius */
+  }
+
+  * { @apply border-border; }
+
+  html { color-scheme: dark; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "tnum" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar — TradingView style */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a2e39; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #363c4e; }
+}
+
+@layer utilities {
+  /* TV green/red — not the standard green/red */
+  .text-profit  { color: #26a69a; }
+  .text-loss    { color: #ef5350; }
+  .bg-profit-light  { background-color: rgba(38, 166, 154, 0.12); }
+  .bg-loss-light    { background-color: rgba(239, 83, 80, 0.12); }
+  .text-profit-foreground { color: #1a9088; }
+  .text-loss-foreground   { color: #d94240; }
+
+  /* Grid line helper used by table rows */
+  .tv-row {
+    border-bottom: 1px solid hsl(228 12% 16%);
+    transition: background 0.08s ease;
+  }
+  .tv-row:hover { background: hsl(228 13% 16%); }
+
+  /* Pill badge for rank */
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.25rem;
+    padding: 0 0.3rem;
+    border-radius: 3px;
+    background: hsl(228 13% 17%);
+    color: hsl(220 9% 46%);
+    font-size: 0.68rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
